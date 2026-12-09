@@ -31,21 +31,21 @@ export const SUPPORT_FAQS = Object.freeze([
     {
         intent: "faq_cod",
         keywords: ["cash on delivery", "cash-on-delivery", "cod", "pay at delivery", "pay when food arrives"],
-        reply: "Cash on Delivery is available. Choose Cash On Delivery at checkout and pay when your food arrives. FoodFleet does not mark a COD order as a prepaid online payment.",
+        reply: "Cash on Delivery is available. Choose Cash On Delivery at checkout and pay when your food arrives. DailyBit does not mark a COD order as a prepaid online payment.",
         links: [homeLink],
         quickReplies: DEFAULT_QUICK_REPLIES
     },
     {
         intent: "faq_online_payment",
         keywords: ["online payment", "online pay", "razorpay", "pay online", "digital payment"],
-        reply: "Choose Online payment at checkout to pay through Razorpay. FoodFleet verifies the payment signature, order, amount, currency, and captured status on the backend before marking the order paid. If verification does not complete, the payment record is not marked successful.",
+        reply: "Choose Online payment at checkout to pay through Razorpay. DailyBit verifies the payment signature, order, amount, currency, and captured status on the backend before marking the order paid. If verification does not complete, the payment record is not marked successful.",
         links: [homeLink],
         quickReplies: DEFAULT_QUICK_REPLIES
     },
     {
         intent: "faq_payment_methods",
         keywords: ["payment methods", "payment method", "payment options", "how can i pay", "how do i pay", "ways to pay"],
-        reply: "FoodFleet supports Cash on Delivery and online payment through Razorpay. You choose the method at checkout. Only Cash on Delivery and online payment are implemented in the current app.",
+        reply: "DailyBit supports Cash on Delivery and online payment through Razorpay. You choose the method at checkout. Only Cash on Delivery and online payment are implemented in the current app.",
         links: [homeLink, ordersLink],
         quickReplies: DEFAULT_QUICK_REPLIES
     },
@@ -59,7 +59,7 @@ export const SUPPORT_FAQS = Object.freeze([
     {
         intent: "faq_delivery_address",
         keywords: ["delivery address", "change my address", "change address", "edit address", "update address", "wrong address", "address at checkout", "saved address"],
-        reply: "Enter or search for your delivery address on the checkout page and confirm the map location before placing the order. The order keeps the address used when it was placed. FoodFleet does not provide an order-editing flow or a saved-address book, so check My Orders for the current order status if an address may be wrong.",
+        reply: "Enter or search for your delivery address on the checkout page and confirm the map location before placing the order. The order keeps the address used when it was placed. DailyBit does not provide an order-editing flow or a saved-address book, so check My Orders for the current order status if an address may be wrong.",
         links: [cartLink, ordersLink],
         quickReplies: DEFAULT_QUICK_REPLIES
     },
@@ -87,13 +87,13 @@ export const SUPPORT_FAQS = Object.freeze([
     {
         intent: "faq_restaurant",
         keywords: ["restaurant", "restaurants", "shop information", "shop info", "menu", "opening hours", "open hours", "restaurant address"],
-        reply: "Restaurant cards on the Home dashboard show shops in your current city. Selecting a restaurant opens its menu with the shop name, address, and available dishes. FoodFleet does not display restaurant opening hours or a separate restaurant-rating page.",
+        reply: "Restaurant cards on the Home dashboard show shops in your current city. Selecting a restaurant opens its menu with the shop name, address, and available dishes. DailyBit does not display restaurant opening hours or a separate restaurant-rating page.",
         links: [homeLink],
         quickReplies: DEFAULT_QUICK_REPLIES
     },
     {
         intent: "faq_navigation",
-        keywords: ["use the website", "use foodfleet", "navigate", "navigation", "find food", "find restaurants", "search restaurants", "search food", "where do i find", "website work"],
+        keywords: ["use the website", "use dailybit", "navigate", "navigation", "find food", "find restaurants", "search restaurants", "search food", "where do i find", "website work"],
         reply: "From Home, use the header search for dishes in your current city, category cards to filter food, and restaurant cards to open a shop menu. The header cart opens /cart, My Orders opens /my-orders, and Track Order is available inside My Orders. The avatar at the top-right opens the account menu.",
         links: [homeLink, cartLink, ordersLink],
         quickReplies: DEFAULT_QUICK_REPLIES

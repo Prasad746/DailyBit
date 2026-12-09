@@ -542,7 +542,7 @@ export const handleSupportMessage = async ({ message, userId, contextOrderId }) 
         return buildResponse({
             intent: "greeting",
             reply:
-                "Hi! I can help with order status and tracking, cancellations, payments, delivery fees, your account, and finding your way around FoodFleet. What would you like help with?",
+                "Hi! I can help with order status and tracking, cancellations, payments, delivery fees, your account, and finding your way around DailyBit. What would you like help with?",
             quickReplies: DEFAULT_QUICK_REPLIES,
             links: []
         })
@@ -552,7 +552,7 @@ export const handleSupportMessage = async ({ message, userId, contextOrderId }) 
         return buildResponse({
             intent: "thanks",
             reply:
-                "You're welcome! I'm here if you need help with orders, payments, cancellations, or using FoodFleet.",
+                "You're welcome! I'm here if you need help with orders, payments, cancellations, or using DailyBit.",
             quickReplies: DEFAULT_QUICK_REPLIES,
             links: []
         })
@@ -575,7 +575,7 @@ export const handleSupportMessage = async ({ message, userId, contextOrderId }) 
     return buildResponse({
         intent: "unknown",
         reply:
-            "I can help with order status and tracking, cancellations, payments, delivery fees, your account, and using FoodFleet. I don't have information about that request. For a specific order issue, open My Orders.",
+            "I can help with order status and tracking, cancellations, payments, delivery fees, your account, and using DailyBit. I don't have information about that request. For a specific order issue, open My Orders.",
         quickReplies: DEFAULT_QUICK_REPLIES,
         links: [
             { label: "My Orders", path: "/my-orders" },

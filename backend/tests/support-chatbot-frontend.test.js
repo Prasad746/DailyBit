@@ -23,7 +23,7 @@ describe("support chatbot frontend", () => {
     test("is integrated into the customer dashboard", () => {
         assert.match(userDashboardSource, /import SupportChatbot from '\.\/SupportChatbot'/)
         assert.match(userDashboardSource, /<SupportChatbot \/>/)
-        assert.match(chatbotSource, /FoodFleet Support/)
+        assert.match(chatbotSource, /DailyBit Support/)
     })
 
     test("posts authenticated messages through the shared axios client", () => {
@@ -46,7 +46,7 @@ describe("support chatbot frontend", () => {
     })
 
     test("shows loading, error, retry, and clear-conversation states", () => {
-        assert.match(chatbotSource, /FoodFleet Support is typing/)
+        assert.match(chatbotSource, /DailyBit Support is typing/)
         assert.match(chatbotSource, /aria-busy=\{isSending\}/)
         assert.match(chatbotSource, /Support chat is unavailable right now/)
         assert.match(chatbotSource, /handleRetry/)
@@ -66,7 +66,7 @@ describe("support chatbot frontend", () => {
         assert.match(chatbotSource, /fixed bottom-24 right-4/)
         assert.match(chatbotSource, /w-\[calc\(100vw-2rem\)\]/)
         assert.match(chatbotSource, /max-w-\[400px\]/)
-        assert.match(chatbotSource, /aria-label="FoodFleet customer support chat"/)
+        assert.match(chatbotSource, /aria-label="DailyBit customer support chat"/)
         assert.match(chatbotSource, /aria-label="Send message"/)
         assert.match(chatbotSource, /event\.key === 'Escape'/)
         assert.match(chatbotSource, /<form/)

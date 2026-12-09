@@ -22,7 +22,7 @@ const DEFAULT_QUICK_REPLIES = [
 const createWelcomeMessage = () => ({
     id: 'welcome',
     role: 'assistant',
-    text: "Hi! I'm FoodFleet Support. I can help with order status, tracking, cancellations, payments, delivery fees, your account, and finding your way around FoodFleet.",
+    text: "Hi! I'm DailyBit Support. I can help with order status, tracking, cancellations, payments, delivery fees, your account, and finding your way around DailyBit.",
     quickReplies: DEFAULT_QUICK_REPLIES,
     links: []
 })
@@ -153,7 +153,7 @@ function SupportChatbot({ orderId = null }) {
             {isOpen && (
                 <section
                     className="fixed bottom-24 right-4 z-[80] flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-2xl sm:bottom-24 sm:right-6"
-                    aria-label="FoodFleet customer support chat"
+                    aria-label="DailyBit customer support chat"
                 >
                     <header className="flex items-center justify-between gap-3 bg-[#ff4d2d] px-4 py-3 text-white">
                         <div className="flex min-w-0 items-center gap-3">
@@ -161,7 +161,7 @@ function SupportChatbot({ orderId = null }) {
                                 <FaCommentDots size={18} />
                             </div>
                             <div className="min-w-0">
-                                <h2 className="truncate text-base font-semibold">FoodFleet Support</h2>
+                                <h2 className="truncate text-base font-semibold">DailyBit Support</h2>
                                 <p className="truncate text-xs text-orange-100">
                                     Order, payment, and app help
                                 </p>
@@ -232,7 +232,7 @@ function SupportChatbot({ orderId = null }) {
                         {isSending && (
                             <div className="flex justify-start" role="status">
                                 <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-orange-100 bg-white px-4 py-3 text-gray-500 shadow-sm">
-                                    <span className="sr-only">FoodFleet Support is typing</span>
+                                    <span className="sr-only">DailyBit Support is typing</span>
                                     {[0, 1, 2].map((dot) => (
                                         <span
                                             key={dot}
@@ -285,7 +285,7 @@ function SupportChatbot({ orderId = null }) {
                         className="flex items-center gap-2 border-t border-orange-100 bg-white p-3"
                     >
                         <label htmlFor="support-chat-input" className="sr-only">
-                            Message FoodFleet Support
+                            Message DailyBit Support
                         </label>
                         <input
                             id="support-chat-input"

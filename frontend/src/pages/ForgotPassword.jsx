@@ -4,6 +4,7 @@ import { IoIosArrowRoundBack } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
 import { serverUrl } from '../utils/csrfClient';
 import { ClipLoader } from 'react-spinners';
+import BrandLogo from '../components/BrandLogo';
 function ForgotPassword() {
   const [step, setStep] = useState(1)
   const [email,setEmail]=useState("")
@@ -71,6 +72,9 @@ const [loading,setLoading]=useState(false)
   return (
     <div className='flex w-full items-center justify-center min-h-screen p-4 bg-[#fff9f6]'>
       <div className='bg-white rounded-xl shadow-lg w-full max-w-md p-8'>
+        <div className='mb-6'>
+          <BrandLogo size='sm' />
+        </div>
         <div className='flex items-center  gap-4 mb-4'>
           <IoIosArrowRoundBack size={30} className='text-[#ff4d2d] cursor-pointer' onClick={()=>navigate("/signin")}/>
           <h1 className='text-2xl font-bold text-center text-[#ff4d2d]'>Forgot Password</h1>

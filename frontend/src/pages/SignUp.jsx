@@ -11,6 +11,7 @@ import { auth } from '../../firebase';
 import { ClipLoader } from "react-spinners"
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice';
+import BrandLogo from '../components/BrandLogo';
 function SignUp() {
     const primaryColor = "#ff4d2d";
     const bgColor = "#fff9f6";
@@ -65,8 +66,8 @@ function SignUp() {
             <div className={`bg-white rounded-xl shadow-lg w-full max-w-md p-8 border-[1px] `} style={{
                 border: `1px solid ${borderColor}`
             }}>
-                <h1 className={`text-3xl font-bold mb-2 `} style={{ color: primaryColor }}>FoodFleet</h1>
-                <p className='text-gray-600 mb-8'> Create your account to get started with delicious food deliveries
+                <h1 className='mb-2'><BrandLogo size='lg' /></h1>
+                <p className='text-gray-600 mb-8'> Create your DailyBit account and get delicious food delivered to your door
                 </p>
 
                 {/* fullName */}

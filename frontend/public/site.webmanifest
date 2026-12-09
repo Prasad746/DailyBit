@@ -1,0 +1,17 @@
+{
+  "name": "DailyBit",
+  "short_name": "DailyBit",
+  "description": "Fresh food from local restaurants, delivered daily.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F6",
+  "theme_color": "#FF4D2D",
+  "icons": [
+    {
+      "src": "/dailybit.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
