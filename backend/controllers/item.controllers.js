@@ -204,7 +204,7 @@ export const editItem = async (req, res) => {
         const previousImage = item.image
         const updatedItem = await Item.findByIdAndUpdate(itemId, {
             $set: updateFields
-        }, { new: true, runValidators: true })
+        }, { returnDocument: "after", runValidators: true })
         if (!updatedItem) {
             if (uploadedImage) {
                 await deleteCloudinaryAsset(uploadedImage)
@@ -440,7 +440,7 @@ export const rating=async (req,res) => {
                     }
                 }
             ],
-            { new: true }
+            { returnDocument: "after", updatePipeline: true }
         )
 
 return res.status(200).json({rating:updatedItem.rating})

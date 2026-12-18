@@ -255,7 +255,7 @@ export const resetPassword=async (req,res) => {
                     otpAttempts: 1
                 }
             },
-            { new: true, projection: { _id: 1 } }
+            { returnDocument: "after", projection: { _id: 1 } }
         )
         if(!resetUser){
             return res.status(400).json({message:"invalid or expired reset token"})

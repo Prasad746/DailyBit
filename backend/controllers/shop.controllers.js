@@ -46,7 +46,7 @@ export const createEditShop=async (req,res) => {
          const previousImage=shop.image
          const updateFields={name,city,state,address,owner:req.userId}
          if(uploadedImage) updateFields.image=uploadedImage
-         const updatedShop=await Shop.findByIdAndUpdate(shop._id,updateFields,{new:true})
+         const updatedShop=await Shop.findByIdAndUpdate(shop._id,updateFields,{returnDocument:"after"})
          if(!updatedShop) throw new Error("shop update failed")
          shop=updatedShop
          imageCommitted=true

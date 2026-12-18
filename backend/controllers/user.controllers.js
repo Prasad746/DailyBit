@@ -52,7 +52,7 @@ export const updateUserLocation=async (req,res) => {
                 type:'Point',
                 coordinates:[coordinates.longitude,coordinates.latitude]
             }
-        },{new:true})
+        },{returnDocument:"after"})
          if(!user){
                return res.status(400).json({message:"user is not found"})
         }

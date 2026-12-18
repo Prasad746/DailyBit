@@ -153,7 +153,7 @@ const claimShopOrderRefund = async (order, shopOrder) => {
             $inc: { "shopOrders.$[so].refund.attempts": 1 }
         },
         {
-            new: true,
+            returnDocument: "after",
             arrayFilters: [{
                 "so._id": shopOrder._id,
                 "so.status": ORDER_CANCELLED_STATUS,
@@ -590,7 +590,7 @@ export const verifyPayment = async (req, res) => {
         const updatedOrder = await Order.findOneAndUpdate(
             { _id: orderId, payment: false },
             { $set: { payment: true, razorpayPaymentId: razorpay_payment_id } },
-            { new: true }
+            { returnDocument: "after" }
         )
 
         // If updatedOrder is null, a concurrent request already completed this payment
@@ -766,7 +766,7 @@ export const cancelOrder = async (req, res) => {
                 }
             },
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true,
                 arrayFilters: [{
                     "so._id": shopOrder._id,
@@ -1108,6 +1108,7 @@ export const acceptOrder = async (req, res) => {
         }
 
         const eligibilityCheck = await DeliveryAssignment.findOne({
+            _id: { $ne: assignmentId },
             assignedTo: req.userId,
             status: { $nin: ["brodcasted", "completed"] },
             active: true
@@ -1139,7 +1140,7 @@ export const acceptOrder = async (req, res) => {
             claimed = await DeliveryAssignment.findOneAndUpdate(
                 { _id: assignmentId, status: "brodcasted", assignedTo: null, brodcastedTo: req.userId, active: true },
                 { $set: { status: "assigned", assignedTo: req.userId, acceptedAt: new Date() } },
-                { new: true, runValidators: true }
+                { returnDocument: "after", runValidators: true }
             )
         } catch (claimError) {
             if (claimError && claimError.code === 11000) {
@@ -1197,7 +1198,7 @@ export const acceptOrder = async (req, res) => {
         const rolledBack = await DeliveryAssignment.findOneAndUpdate(
             { _id: claimed._id, assignedTo: req.userId, status: "assigned" },
             { $set: { status: "brodcasted", acceptedAt: null }, $unset: { assignedTo: 1 } },
-            { new: true }
+            { returnDocument: "after" }
         )
 
         if (rolledBack) {
@@ -1499,7 +1500,7 @@ export const sendDeliveryOtp = async (req, res) => {
                     "shopOrders.$.otpAttempts": 0
                 }
             },
-            { new: true }
+            { returnDocument: "after" }
         )
 
         if (!otpSaved) {
@@ -1595,7 +1596,7 @@ export const verifyDeliveryOtp = async (req, res) => {
                     "shopOrders.$.otpAttempts": 0
                 }
             },
-            { new: true }
+            { returnDocument: "after" }
         )
 
         if (!completedOrder) {

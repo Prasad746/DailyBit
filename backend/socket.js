@@ -197,7 +197,7 @@ export const socketHandler = (io) => {
         await User.findByIdAndUpdate(userId, {
           socketId: socket.id,
           isOnline: true
-        }, { new: true })
+        }, { returnDocument: "after" })
       } catch (err) {
         console.error("socket: identity registration failed")
       }
@@ -225,7 +225,7 @@ export const socketHandler = (io) => {
             coordinates: [coordinates.longitude, coordinates.latitude]
           },
           isOnline: true
-        }, { new: true })
+        }, { returnDocument: "after" })
 
         if (updated) {
           await broadcastDeliveryLocationToCustomer(io, userId, coordinates)
